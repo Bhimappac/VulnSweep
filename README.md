@@ -1,75 +1,109 @@
-[![GitHub issues](https://img.shields.io/github/issues/skavngr/rapidscan.svg?color=%23ff0000)](https://github.com/skavngr/rapidscan/issues)
-[![GitHub issues](https://img.shields.io/github/issues-closed/skavngr/rapidscan.svg?color=%2300cc00)](https://github.com/skavngr/rapidscan/issues)
-[![GitHub forks](https://img.shields.io/github/forks/skavngr/rapidscan.svg?color=%23ffff00)](https://github.com/skavngr/rapidscan/network)
-[![GitHub stars](https://img.shields.io/github/stars/skavngr/rapidscan.svg?color=%23ff3300)](https://github.com/skavngr/rapidscan/stargazers)
-[![GitHub license](https://img.shields.io/github/license/skavngr/rapidscan.svg?color=%230000ff)](https://github.com/skavngr/rapidscan/blob/master/LICENSE)
+# RapidScan: Multi-Tool Web Vulnerability Scanner
 
-# :red_square: RapidScan v1.2 - _The Multi-Tool Web Vulnerability Scanner_
-_**RapidScan has been ported to Python3 i.e. v1.2**. The Python2.7 codebase is available on v1.1 releases section. Download and use it if you still haven't upgraded to Python 3. Kindly note that the v1.1 (Python2.7) will not be enhanced further._
+![Python](https://img.shields.io/badge/Python-3.6%2B-blue) ![Platform](https://img.shields.io/badge/Platform-Kali%20%7C%20Parrot%20%7C%20Ubuntu-informational) ![License](https://img.shields.io/badge/License-GPL%20v2-green)
 
-## Evolution:
-> It is quite a fuss for a pentester to perform _**binge-tool-scanning**_ (_running security scanning tools one after the other_) sans automation. Unless you are a pro at automating stuff, it is a herculean task to perform binge-scan for each and every engagement. The ultimate goal of this program is to solve this problem through automation; viz. **running multiple scanning tools to discover vulnerabilities, effectively judge false-positives, collectively correlate results** and **saves precious time**; all these under one roof.<p>Enter **RapidScan**.
+RapidScan automates "binge-scanning": instead of running security tools one after another by hand, it runs many of them against a target, classifies the findings by severity, and writes a single report with a description and a suggested fix for each issue.
+
+> **Legal notice:** Only scan systems you own or have explicit written permission to test. Unauthorised scanning is illegal in most countries. The authors and contributors accept no responsibility for misuse.
 
 ## Features
-- **one-step installation**.
-- **executes a multitude of security scanning tools**, does other **custom coded checks** and **prints the results spontaneously**.
-- some of the tools include `nmap, dnsrecon, wafw00f, uniscan, sslyze, fierce, lbd, theharvester, amass, nikto` etc executes under one entity.
-- saves a lot of time, **indeed a lot time!**.
-- **checks for same vulnerabilities with multiple tools** to help you **zero-in on false positives** effectively.
-- **extremely light-weight and not process intensive.**
-- **legends** to help you understand which tests may take longer time, so you can `Ctrl+C` to skip if needed.
-- **association with OWASP Top 10 & CWE 25** on the list of vulnerabilities discovered. (_**under development**_)
-- **critical, high, medium, low and informational** classification of vulnerabilities.
-- **vulnerability definitions** guides you what the vulnerability actually is and the threat it can pose.
-- **remediation** tells you how to plug/fix the found vulnerability.
-- **executive summary** gives you an overall context of the scan performed with critical, high, low and informational issues discovered.
-- **artificial intelligence** to deploy tools automatically depending upon the issues found. for eg; automates the launch of `wpscan` and `plecost` tools when a wordpress installation is found. (_**under development**_)
-- **detailed comprehensive report** in a portable document format (*.pdf) with complete details of the scans and tools used. (_**under development**_)
-- **on the run metasploit auxilliary modules** to discover more vulnerabilities. (_**under development**_)
 
----
-### FYI:
-- _program is still under development, **works** and currently supports **80** vulnerability tests._
-- _parallel processing is not yet implemented, may be coded as more tests gets introduced._
-
-## Vulnerability Checks
-- :heavy_check_mark: DNS/HTTP Load Balancers & Web Application Firewalls.
-- :heavy_check_mark: Checks for Joomla, WordPress and Drupal
-- :heavy_check_mark: SSL related Vulnerabilities (_HEARTBLEED, FREAK, POODLE, CCS Injection, LOGJAM, OCSP Stapling_).
-- :heavy_check_mark: Commonly Opened Ports.
-- :heavy_check_mark: DNS Zone Transfers using multiple tools (_Fierce, DNSWalk, DNSRecon, DNSEnum_).
-- :heavy_check_mark: Sub-Domains Brute Forcing (_DNSMap, amass, nikto_)
-- :heavy_check_mark: Open Directory/File Brute Forcing.
-- :heavy_check_mark: Shallow XSS, SQLi and BSQLi Banners.
-- :heavy_check_mark: Slow-Loris DoS Attack, LFI (_Local File Inclusion_), RFI (_Remote File Inclusion_) & RCE (_Remote Code Execution_).
-- & more coming up...
+- **Runs many tools from one command**: nmap, nikto, wapiti, whatweb, wafw00f, sslyze, dnsrecon, dirb, uniscan, xsser and more
+- **Around 80 checks**, including web application firewall and load balancer detection, SSL/TLS weaknesses (Heartbleed, POODLE, FREAK, Logjam), open ports, DNS zone transfers, sub-domain discovery, open directories, and shallow XSS, SQLi, LFI, RFI and RCE indicators
+- **Cross-checks findings** across several tools to help spot false positives
+- **Severity levels**: critical, high, medium, low, informational
+- **Definition and remediation** for every vulnerability found
+- **Report and debug log** written to files after each scan
+- **Skip any tool**, and press `Ctrl+C` to skip a slow test
+- Lightweight: a single Python script with no extra Python dependencies
 
 ## Requirements
-- **Python 3**
-- Kali OS (_**Preferred**, as it is shipped with almost all the tools_)
-- Tested with Parrot & Ubuntu Operating Systems.
 
-## Usage 
- `python3 rapidscan.py example.com`
-
-https://user-images.githubusercontent.com/6489729/138737524-9c4dc567-ec78-40b4-9a7b-8ff52d5dc98b.mp4
-
+- Python 3.6+
+- Linux. Kali or Parrot is preferred because the scanning tools come preinstalled; Ubuntu works if you install them yourself
+- The tools you want to use must be available on your `PATH`. RapidScan checks at start-up and skips any that are missing
 
 ## Installation
 
-Alternatively, your can install the `rapidscan` python module with `pip`. This will create a link for `rapidscan` in your PATH. 
-
+```bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
 ```
-git clone https://github.com/skavngr/rapidscan.git /opt/
-cd /opt/rapidscan
+
+Optionally install it as a command:
+
+```bash
 python3 -m pip install .
 ```
 
-### Docker Support
-Under development.
+## Usage
 
-## Contribution
-- Create your feature branch: `git checkout -b my-new-feature`
-- Commit your changes: `git commit -am 'Add some feature'`
-- Push to the branch: `git push origin my-new-feature`
-- Submit a pull request.
+```bash
+python3 rapidscan.py example.com
+```
+
+| Option | Description |
+|---|---|
+| `-h`, `--help` | Show help |
+| `-u`, `--update` | Update RapidScan |
+| `-s TOOL`, `--skip TOOL` | Skip a tool (repeatable), e.g. `-s nmap -s nikto` |
+| `-n`, `--nospinner` | Disable the loading spinner |
+
+## Output
+
+After a scan, two files are created in the same directory as the script:
+
+| File | Contents |
+|---|---|
+| `rs.vul.<target>.<date>` | Vulnerability report with the output of the tools that found issues |
+| `rs.dbg.<target>.<date>` | Debug log with the full output of every tool |
+
+The terminal also prints a summary: checks run, checks skipped, vulnerabilities found and total time.
+
+## Safe practice targets
+
+Test on systems built for it:
+
+```bash
+# DVWA (Damn Vulnerable Web Application)
+docker run --rm -p 80:80 vulnerables/web-dvwa
+python3 rapidscan.py localhost
+```
+
+Other legal targets: OWASP Juice Shop, or `scanme.nmap.org`, which permits scanning.
+
+## How it works
+
+1. Checks which of the supported tools are installed and skips the rest.
+2. Runs each tool's command against the target in a randomised order.
+3. Searches each tool's output for known indicators of a vulnerability.
+4. Records matches with their severity, definition and remediation.
+5. Writes the report and debug log and prints a summary.
+
+## Limitations
+
+- It orchestrates existing tools; its accuracy depends on those tools.
+- Results are keyword-based, so expect false positives and false negatives. Always verify findings manually.
+- Tests run one after another (no parallel scanning), so a full scan can be slow.
+- The report is plain text. A PDF report is not available.
+- The provided `Dockerfile` uses old Kali repositories and may need updating.
+
+## Roadmap
+
+- [ ] HTML and JSON report output
+- [ ] Parallel test execution
+- [ ] OWASP Top 10 and CWE mapping for each finding
+- [ ] Updated Dockerfile
+- [ ] Automatic follow-up tools (for example `wpscan` when WordPress is detected)
+
+## Contributing
+
+1. Fork the repository
+2. Create a branch: `git checkout -b my-feature`
+3. Commit: `git commit -am "Add my feature"`
+4. Push: `git push origin my-feature`
+5. Open a pull request
+
+## Credits and license
+
+Based on [RapidScan](https://github.com/skavngr/rapidscan) by Shankar Narayana Damodaran (sh4nx0r). Released under the **GNU General Public License v2.0**; see [LICENSE](LICENSE). Modified versions must remain under the same license and keep this credit.
